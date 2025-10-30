@@ -1,0 +1,728 @@
+/* تنسيقات المقاعد الصوتية - تصميم مربع */
+.voice-seats-container {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.95));
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.8);
+    padding: 15px 20px;
+    z-index: 900;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.voice-seat {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 2px solid #334155;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.voice-seat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #6366f1, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 12px 12px 0 0;
+}
+
+.voice-seat::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.voice-seat:hover {
+    transform: translateY(-5px) scale(1.05);
+    border-color: #6366f1;
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+}
+
+.voice-seat:hover::before {
+    opacity: 1;
+}
+
+.voice-seat.occupied {
+    border-color: #22c55e;
+    background: linear-gradient(145deg, rgba(34, 197, 94, 0.15), #1e293b);
+    box-shadow: 0 4px 20px rgba(34, 197, 94, 0.2);
+}
+
+.voice-seat.muted {
+    border-color: #ef4444;
+    background: linear-gradient(145deg, rgba(239, 68, 68, 0.15), #1e293b);
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.2);
+}
+
+.voice-seat.talking {
+    animation: voicePulseSquare 2s infinite;
+    border-color: #6366f1;
+    background: linear-gradient(145deg, rgba(99, 102, 241, 0.2), #1e293b);
+}
+
+@keyframes voicePulseSquare {
+    0% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    70% {
+        box-shadow: 0 0 0 12px rgba(99, 102, 241, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+        transform: scale(1);
+    }
+}
+
+.voice-seat-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    object-fit: cover;
+    background: linear-gradient(135deg, #334155, #475569);
+}
+
+.voice-seat.talking .voice-seat-avatar {
+    border-color: #6366f1;
+    animation: avatarGlowSquare 1.5s infinite;
+    border-radius: 8px;
+}
+
+@keyframes avatarGlowSquare {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(99, 102, 241, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.8);
+    }
+}
+
+.voice-seat-username {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f1f5f9;
+    text-align: center;
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    background: rgba(15, 23, 42, 0.8);
+    padding: 2px 6px;
+    border-radius: 4px;
+    backdrop-filter: blur(5px);
+}
+
+.voice-seat-status {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: #94a3b8;
+    border: 2px solid #1e293b;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.voice-seat.occupied .voice-seat-status {
+    background: #22c55e;
+    animation: statusPulseSquare 2s infinite;
+    border-radius: 4px;
+}
+
+.voice-seat.muted .voice-seat-status {
+    background: #ef4444;
+    border-radius: 4px;
+}
+
+.voice-seat.talking .voice-seat-status {
+    background: #6366f1;
+    animation: statusPulseSquare 1s infinite;
+    border-radius: 4px;
+}
+
+@keyframes statusPulseSquare {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.voice-seat-controls {
+    position: absolute;
+    bottom: 10px;
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.voice-seat:hover .voice-seat-controls {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.voice-control-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: rgba(2, 6, 23, 0.9);
+    border: none;
+    color: white;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.voice-control-btn:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.voice-control-btn.mute {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.voice-control-btn.mute:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+.voice-control-btn.kick {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.voice-control-btn.kick:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+}
+
+.voice-seat-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    transition: all 0.3s ease;
+    width: 100%;
+    height: 100%;
+}
+
+.voice-seat-empty i {
+    font-size: 32px;
+    margin-bottom: 10px;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.voice-seat:hover .voice-seat-empty i {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.voice-seat-empty span {
+    font-size: 12px;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    background: rgba(15, 23, 42, 0.8);
+    padding: 2px 8px;
+    border-radius: 4px;
+    backdrop-filter: blur(5px);
+}
+
+/* مؤشر الصوت */
+.voice-level-indicator {
+    position: absolute;
+    bottom: 40px;
+    width: 80%;
+    height: 4px;
+    background: rgba(51, 65, 85, 0.6);
+    border-radius: 2px;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+
+.voice-level-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    width: 0%;
+    transition: width 0.2s ease;
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+}
+
+.voice-seat.talking .voice-level-bar {
+    background: linear-gradient(90deg, #6366f1, #4f46e5);
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.8);
+}
+
+/* زر الانضمام للمقعد */
+.join-voice-btn {
+    position: fixed;
+    top: 170px;
+    right: 25px;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 1000;
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.join-voice-btn:hover {
+    background: linear-gradient(135deg, #4f46e5, #4338ca);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+}
+
+.join-voice-btn.joined {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+.join-voice-btn.joined:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.6);
+}
+
+.join-voice-btn i {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.join-voice-btn:hover i {
+    transform: scale(1.2);
+}
+
+/* إشعارات المقاعد الصوتية */
+.voice-notification {
+    position: fixed;
+    top: 180px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #334155;
+    backdrop-filter: blur(15px);
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.voice-notification.success {
+    border-left: 4px solid #22c55e;
+}
+
+.voice-notification.error {
+    border-left: 4px solid #ef4444;
+}
+
+.voice-notification.warning {
+    border-left: 4px solid #f59e0b;
+}
+
+.voice-notification.info {
+    border-left: 4px solid #6366f1;
+}
+
+/* تحسينات للشاشات المتوسطة */
+@media (max-width: 1024px) {
+    .voice-seats-container {
+        padding: 12px 15px;
+        gap: 20px;
+    }
+    
+    .voice-seat {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .voice-seat-avatar {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .voice-seat-username {
+        font-size: 11px;
+        max-width: 80px;
+    }
+    
+    .join-voice-btn {
+        top: 155px;
+        right: 20px;
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}
+
+/* تحسينات للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .voice-seats-container {
+        padding: 10px 12px;
+        gap: 15px;
+        top: 60px;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #334155 #0f172a;
+    }
+    
+    .voice-seats-container::-webkit-scrollbar {
+        height: 6px;
+    }
+    
+    .voice-seats-container::-webkit-scrollbar-track {
+        background: #0f172a;
+        border-radius: 3px;
+    }
+    
+    .voice-seats-container::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 3px;
+    }
+    
+    .voice-seat {
+        width: 80px;
+        height: 80px;
+        flex-shrink: 0;
+        border-radius: 10px;
+    }
+    
+    .voice-seat-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+    }
+    
+    .voice-seat-username {
+        font-size: 10px;
+        max-width: 70px;
+    }
+    
+    .voice-seat-empty i {
+        font-size: 28px;
+    }
+    
+    .voice-level-indicator {
+        bottom: 35px;
+    }
+    
+    .join-voice-btn {
+        top: 140px;
+        right: 15px;
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+    
+    .voice-notification {
+        top: 150px;
+        font-size: 13px;
+        padding: 10px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .voice-seats-container {
+        padding: 8px 10px;
+        gap: 12px;
+    }
+    
+    .voice-seat {
+        width: 70px;
+        height: 70px;
+        border-radius: 8px;
+    }
+    
+    .voice-seat::after {
+        border-radius: 6px;
+    }
+    
+    .voice-seat-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 5px;
+    }
+    
+    .voice-seat-username {
+        font-size: 9px;
+        max-width: 60px;
+    }
+    
+    .voice-seat-empty i {
+        font-size: 24px;
+    }
+    
+    .voice-seat-empty span {
+        font-size: 10px;
+    }
+    
+    .voice-level-indicator {
+        bottom: 30px;
+        height: 3px;
+    }
+    
+    .voice-seat-controls {
+        bottom: 8px;
+        gap: 6px;
+    }
+    
+    .voice-control-btn {
+        width: 22px;
+        height: 22px;
+        font-size: 9px;
+        border-radius: 4px;
+    }
+    
+    .voice-seat-status {
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+    }
+}
+
+/* تأثيرات خاصة للحالات المختلفة */
+.voice-seat.connecting {
+    animation: connectingPulseSquare 1.5s infinite;
+    border-color: #f59e0b;
+}
+
+@keyframes connectingPulseSquare {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.voice-seat.error {
+    border-color: #ef4444;
+    background: linear-gradient(145deg, rgba(239, 68, 68, 0.2), #1e293b);
+    animation: errorShake 0.5s ease;
+}
+
+@keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* تحسينات للأجهزة التي تفضل الحركة المحدودة */
+@media (prefers-reduced-motion: reduce) {
+    .voice-seat,
+    .join-voice-btn,
+    .voice-seat-controls,
+    .voice-level-bar {
+        transition: none;
+        animation: none;
+    }
+    
+    .voice-seat:hover {
+        transform: none;
+    }
+    
+    .join-voice-btn:hover {
+        transform: none;
+    }
+}
+
+/* تحسينات لوضع التباين العالي */
+@media (prefers-contrast: high) {
+    .voice-seat {
+        border-width: 3px;
+    }
+    
+    .voice-seat-status {
+        border-width: 3px;
+    }
+    
+    .voice-level-indicator {
+        height: 6px;
+    }
+}
+
+/* تحسينات للوضع الداكن */
+@media (prefers-color-scheme: dark) {
+    .voice-seats-container {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.95));
+    }
+    
+    .voice-seat {
+        background: linear-gradient(145deg, #0f172a, #020617);
+    }
+}
+
+/* تأثيرات إضافية للتصميم المربع */
+.voice-seat-corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: transparent;
+    border: 2px solid #334155;
+}
+
+.voice-seat-corner.tl {
+    top: 5px;
+    left: 5px;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 4px 0 0 0;
+}
+
+.voice-seat-corner.tr {
+    top: 5px;
+    right: 5px;
+    border-left: none;
+    border-bottom: none;
+    border-radius: 0 4px 0 0;
+}
+
+.voice-seat-corner.bl {
+    bottom: 5px;
+    left: 5px;
+    border-right: none;
+    border-top: none;
+    border-radius: 0 0 0 4px;
+}
+
+.voice-seat-corner.br {
+    bottom: 5px;
+    right: 5px;
+    border-left: none;
+    border-top: none;
+    border-radius: 0 0 4px 0;
+}
+
+.voice-seat:hover .voice-seat-corner {
+    border-color: #6366f1;
+}
+
+.voice-seat.occupied .voice-seat-corner {
+    border-color: #22c55e;
+}
+
+.voice-seat.talking .voice-seat-corner {
+    border-color: #6366f1;
+    animation: cornerPulse 2s infinite;
+}
+
+@keyframes cornerPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* أنيميشن للتحميل */
+.voice-seat.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.voice-seat.loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: loadingShine 1.5s infinite;
+}
+
+@keyframes loadingShine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* تحسينات للوصول */
+.voice-seat:focus {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+.voice-control-btn:focus {
+    outline: 2px solid white;
+    outline-offset: 1px;
+}
+
+.join-voice-btn:focus {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
